@@ -1,0 +1,53 @@
+/* Το στυλ του body ορίζει τη γενική διάταξη και εμφάνιση της σελίδας. */
+body {
+    font-family: Arial, sans-serif; /* Ορίζει μια καθαρή, μοντέρνα γραμματοσειρά για το κείμενο */
+    margin: 20px; /* Προσθέτει περιθώριο γύρω από τις άκρες της σελίδας */
+    padding: 20px; /* Προσθέτει χώρο μέσα στο σώμα για να διαχωρίσει το περιεχόμενο από το περίγραμμα */
+    border: 5px solid #4CAF50; /* Δημιουργεί ένα έντονο πράσινο περίγραμμα για οπτική έμφαση */
+    background-color: lightgrey; /* Ορίζει ένα ανοιχτό γκρι χρώμα υποβάθρου για μειωμένη καταπόνηση των ματιών */
+}
+
+h1 {
+    text-align: center; /* Κεντράρει το κείμενο του τίτλου στη σελίδα */
+}
+
+label {
+    display: inline-block; /* Ευθυγραμμίζει τις ετικέτες με τα πεδία εισόδου διατηρώντας μια διάταξη block */
+    width: 200px; /* Διασφαλίζει σταθερό πλάτος για την ευθυγράμμιση των ετικετών */
+    text-align: right; /* Ευθυγραμμίζει το κείμενο στα δεξιά για καλύτερη αναγνωσιμότητα */
+    margin-right: 10px; /* Προσθέτει απόσταση μεταξύ της ετικέτας και του πεδίου εισόδου */
+}
+
+input, select {
+    margin-bottom: 10px; /* Προσθέτει απόσταση μεταξύ των πεδίων εισόδου */
+    padding: 5px; /* Εξασφαλίζει άνετο χώρο μέσα στα πεδία εισόδου */
+    border: 1px solid #ddd; /* Ορίζει ένα διακριτικό περίγραμμα για τα πεδία */
+    width: 200px; /* Ορίζει ένα σταθερό πλάτος για τα πεδία εισόδου και τα select */
+}
+
+input:focus, select:focus {
+    border: 2px solid green; /* Τονίζει το επιλεγμένο στοιχείο για καλύτερη προσβασιμότητα */
+}
+
+/* Προσθέτει δείκτη κέρσορα και tooltips στις ετικέτες για καλύτερη αλληλεπίδραση χρήστη */
+label[for="fname"], label[for="lname"], label[for="address"], label[for="city"], label[for="region"], label[for="zipcode"], label[for="phone"], label[for="email"], label[for="username"], label[for="password"] {
+    cursor: pointer; /* Υποδεικνύει την αλληλεπιδραστικότητα των ετικετών */
+}
+
+label[for="fname"]:hover::after,
+label[for="lname"]:hover::after,
+label[for="address"]:hover::after,
+label[for="city"]:hover::after,
+label[for="region"]:hover::after,
+label[for="zipcode"]:hover::after,
+label[for="phone"]:hover::after,
+label[for="email"]:hover::after,
+label[for="username"]:hover::after,
+label[for="password"]:hover::after {
+    content: attr(title); /* Εμφανίζει πρόσθετες πληροφορίες ως tooltip */
+    background-color: #ffffe0; /* Ορίζει ένα ανοιχτό κίτρινο χρώμα για το tooltip */
+    border: 1px solid #ddd; /* Προσθέτει περίγραμμα στο tooltip για ορισμό */
+    padding: 2px 5px; /* Προσθέτει χώρο μέσα στο tooltip */
+    margin-left: 10px; /* Διαχωρίζει το tooltip από την ετικέτα */
+    font-size: 12px; /* Ρυθμίζει το μέγεθος γραμματοσειράς για καλύτερη αναγνωσιμότητα */
+}

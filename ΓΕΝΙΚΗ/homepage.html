@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+	<link rel="icon" href="myimg.png" type="image/x-icon">
+    <title>HOMEPAGE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            border: 5px solid #4CAF50; /* Χρώμα επιλογής: πράσινο */
+        }
+        header, nav, section, footer {
+            padding: 20px;
+            margin: 10px;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+        }
+        nav {
+            background-color: #f0f0f0;
+        }
+        section {
+            background-color: #ffffff;
+        }
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+        }
+        .right-aligned {
+            text-align: right;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+		div{
+		text-align:center;
+		}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Καλώς Ήρθατε στην sports </h1>
+        <nav>
+            <a href="#about">Σχετικά με Εμάς</a>  
+			<br>
+            <a href="#products">Προϊόντα</a>  
+			<br>
+            <a href="#stores">Καταστήματα</a>
+<br>			                                      <!--μενου πλοηγησης απο ιστοσελιδα σε ιστοσελιδα-->
+            <a href="#contact">Επικοινωνία</a>
+			<br>
+			<a href="index1.html">about the writer!</a>
+			<br>
+			<a href="form.html">Fill-Out-Form</a>
+			<br>
+			<a href="disc.html">your discount%%</a>
+			<br>
+			<a href="order_form.html">order from here</a>
+			<br>
+			<a href="form1.html">cs comp </a>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>Σχετικά με Εμάς</h2>
+        <p>Η εταιρία sports προσφέρει μια ευρεία γκάμα προϊόντων για όλα τα αθλητικά ενδιαφέροντα.</p>
+        <img src="drash.jpeg" width="800px" alt="Αθλητικά είδη ">
+    </section>
+
+    <section id="products">
+        <h2>Προϊόντα</h2>
+        <table>
+		<caption>Μερικά Απο Τα Προϊόντα Μας</caption>
+            <tr>
+                <th>Προϊόν</th>
+                <th>Περιγραφή</th>
+                <th>Τιμή</th>
+            </tr>
+            <tr>
+                <td>Αθλητικά Παπούτσια</td>
+                <td>Άνετα και ανθεκτικά παπούτσια για κάθε άθλημα.</td>
+                <td>€60</td>
+            </tr>
+            <tr>
+                <td>Μπάλες Ποδοσφαίρου</td>
+                <td>Υψηλής ποιότητας μπάλες για επαγγελματική χρήση.</td>
+                <td>€25</td>
+            </tr>
+            <tr>
+                <td>Ρούχα Γυμναστικής</td>
+                <td>Μοντέρνα και άνετα ρούχα για το γυμναστήριο.</td>
+                <td>€40</td>
+            </tr>
+        </table>
+        <p>Δείτε περισσότερα προϊόντα στον <a href="https://www.cosmossport.gr/?srsltid=AfmBOoozAxY6IJyIFgtkLIWeMSXd3usM4jLdb4rLNfS8ghLt386BFFyI">κατάλογό μας</a>.</p>
+    </section>
+
+    <section id="stores">
+        <h2>Καταστήματα</h2>
+		 <img src="map.jpg" alt="Χάρτης καταστημάτων" usemap="#map1">
+		
+	  	           <map name="map1">
+                  <area target="" href="https://www.google.com/search?q=%CE%B1%CE%B8%CE%BB%CE%B7%CF%84%CE%B9%CE%BA%CE%B1+%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CF%84%CE%B7%CE%BC%CE%B1%CF%84%CE%B1+%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1+cosmos+sport&client=firefox-b-d&sca_esv=757fb129c7c22246&udm=1&biw=1600&bih=867&sxsrf=ADLYWIIECKIj7vhHCbqyz5qUYS2yY-9wyw%3A1730480772959&ei=hAolZ-iJOqf97_UPluzIwAk&oq=%CE%B1%CE%B8%CE%BB%CE%B7%CF%84%CE%B9%CE%BA%CE%B1+%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CF%84%CE%B7%CE%BC%CE%B1%CF%84%CE%B1+%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1+cosmos+&gs_lp=EhZnd3Mtd2l6LW1vZGVsZXNzLWxvY2FsIjrOsc64zrvOt8-EzrnOus6xIM66zrHPhM6xz4PPhM63zrzOsc-EzrEgzrHOuM63zr3OsSBjb3Ntb3MgKgIIADIFECEYoAEyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FSLpEUIkMWKY0cAR4AJABAJgBqQGgAe8KqgEEMC4xMbgBAcgBAPgBAZgCD6ACtAvCAgUQABiABMICBhAAGAgYHsICCBAAGIAEGKIEwgIGEAAYFhgewgIEECEYFcICCRAhGKABGAoYKsICBxAhGKABGAqYAwCIBgGSBwQ0LjExoAeSSQ&sclient=gws-wiz-modeless-local#vhid=/g/11l4sl4l_t&vssid=rllrl" alt="Image map test"  coords="275,269,286,301" shape="rect">
+				  <area target="" href="https://www.google.com/search?q=%CE%B1%CE%B8%CE%BB%CE%B7%CF%84%CE%B9%CE%BA%CE%B1+%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CF%84%CE%B7%CE%BC%CE%B1%CF%84%CE%B1+%CF%87%CE%B1%CE%BB%CE%BA%CE%B9%CE%B4%CE%B1&client=firefox-b-d&sca_esv=757fb129c7c22246&udm=1&biw=1600&bih=867&sxsrf=ADLYWIK-apV9_t-GsTfaBM-HYDHULXji6g%3A1730480788514&ei=lAolZ8eDH8iN9u8P_4OUmA0&oq=%CE%B1%CE%B8%CE%BB%CE%B7%CF%84%CE%B9%CE%BA%CE%B1+%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CF%84%CE%B7%CE%BC%CE%B1%CF%84%CE%B1+xalki&gs_lp=EhZnd3Mtd2l6LW1vZGVsZXNzLWxvY2FsIi3Osc64zrvOt8-EzrnOus6xIM66zrHPhM6xz4PPhM63zrzOsc-EzrEgeGFsa2kqAggAMgcQABiABBgNMggQABgIGA0YHjIIEAAYgAQYogQyCBAAGIAEGKIEMggQABiABBiiBDIIEAAYgAQYogRI0SVQjAhYkxRwAXgAkAEAmAHRAaABjAaqAQUwLjUuMbgBAcgBAPgBAZgCB6ACrwbCAgQQIxgnwgIFEAAYgATCAgUQIRigAcICBRAhGJ8FwgIGEAAYFhgemAMAiAYBkgcFMS41LjGgB6Yt&sclient=gws-wiz-modeless-local" coords="290,248,270,258" shape="rect">
+                  </map>
+		   
+  
+       
+        <p style="text-align:left">Βρείτε το πλησιέστερο κατάστημα στο χάρτη μας.
+		              <ol type=1>
+                        <li>Αθήνα οδός: Ερμού 65</li>
+                        <li>Χαλκίδα οδός:Ελευθέριου Βενιζέλου 19</li>						
+						</p>
+    </section>
+	 
+    
+	<div><iframe width="560" height="315" src="https://www.youtube.com/embed/VcImLSoylD8?si=tkQEPGAI2hqMWoKL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+		<h2>Βρές την παραγγελία σου από εδώ!! </h2>
+	<!--φορμα ευρεσης παραγγελίας-->
+	<section id="search_order">
+    <h2>Αναζήτηση Παραγγελίας</h2>
+    <form action="search_order.php" method="post">
+        <label for="email">Εισάγετε το email σας:</label>
+        <input type="email" id="email" name="email" required>
+        <input type="submit" value="Αναζήτηση">
+    </form>
+</section>
+		
+		
+		
+    <section id="contact">
+        <h2>Επικοινωνία</h2>
+        <form action="/submit" method="post">
+            <label for="name">Όνομα:</label><br>
+            <input type="text" id="name" name="name"><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email"><br>                                                                    <!--δημιουργία φόρμας-->
+            <label for="message">Σχόλια:</label><br>
+            <textarea id="message" name="message" rows="4"></textarea><br>
+            <input type="submit" value="Αποστολή">
+        </form>
+    </section>
+
+    <footer>
+        <p>Για ερωτήσεις σχετικά με τα προϊόντα, επικοινωνήστε με:</p>
+        <p>Email: jim@email.com</p>
+        <p>Τηλέφωνο: +30  14124141411</p>
+		
+    </footer>
+	
+	
+
+	
+</body>
+</html>

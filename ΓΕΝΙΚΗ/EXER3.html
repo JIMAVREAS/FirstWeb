@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Φόρμα Εγγραφής</title>
+	<style>
+ <link rel="stylesheet" href="style.css">
+
+      </style>
+
+</head>
+<body>
+    <h1>Φόρμα Εγγραφής</h1>
+    <form action="/submit" method="post">
+        <fieldset>
+            <legend>Προσωπικά Στοιχεία</legend>
+            <label for="title_mr">Τίτλος:</label>
+            <label>
+                <input type="radio" id="title_mr" name="title" value="κύριος"> Κύριος
+            </label>
+            <label>
+                <input type="radio" id="title_mrs" name="title" value="κυρία"> Κυρία
+            </label><br>
+            <label for="fname" title="Συμπληρώστε το όνομα σας με ελληνικά γράμματα">Όνομα:</label>
+            <input type="text" id="fname" name="fname" required><br>
+            <label for="lname" title="Συμπληρώστε το επώνυμο σας με ελληνικά γράμματα">Επώνυμο:</label>
+            <input type="text" id="lname" name="lname" required><br>
+            <label for="dob">Ημερομηνία Γέννησης:</label>
+            <select id="dob" name="dob">
+                <!-- Εισάγουμε επιλογές από το 1980 έως το 2022 -->
+                <option value="" disabled selected>Επιλέξτε έτος</option>
+                <option value="1980">1980</option>
+                <option value="1981">1981</option>
+                <option value="1982">1982</option>
+				<option value="1983">1983</option>
+				<option value="1984">1984</option>
+				<option value="1985">1985</option>
+				<option value="1986">1986</option>
+				<option value="1987">1987</option>
+				<option value="1988">1988</option>
+				<option value="1989">1989</option>
+				
+                <!-- Συνεχίζουμε με όλες τις επιλογές έως το 2022 -->
+                <option value="2022">2022</option>
+            </select><br>
+            <label for="country">Χώρα Κατοικίας:</label>
+            <select id="country" name="country">
+                <option value="Ελλάδα">Ελλάδα</option>
+                <option value="Τουρκία">Τουρκία</option>
+                <option value="Ιταλία">Ιταλία</option>
+                <option value="Αλβανία">Αλβανία</option>
+                <option value="Βουλγαρία">Βουλγαρία</option>
+            </select><br>
+            <label for="marital">Οικογενειακή Κατάσταση:</label>
+            <select id="marital" name="marital">
+                <option value="Έγγαμος">Έγγαμος</option>
+                <option value="Άγαμος">Άγαμος</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Στοιχεία Επικοινωνίας</legend>
+            <label for="address" title="Συμπληρώστε τη διεύθυνση κατοικίας σας">Διεύθυνση:</label>
+            <input type="text" id="address" name="address" required><br>
+            <label for="city" title="Συμπληρώστε την πόλη σας">Πόλη:</label>
+            <input type="text" id="city" name="city" maxlength="15" size="10"><br>
+            <label for="region" title="Συμπληρώστε την περιοχή/περιφέρεια σας">Περιοχή/Περιφέρεια:</label>
+            <input type="text" id="region" name="region"><br>
+            <label for="zipcode" title="Συμπληρώστε τον ταχυδρομικό κώδικα σας">Ταχυδρομικός Κώδικας:</label>
+            <input type="text" id="zipcode" name="zipcode"><br>
+            <label for="phone" title="Συμπληρώστε το τηλέφωνο σας">Τηλέφωνο:</label>
+            <input type="text" id="phone" name="phone"><br>
+            <label for="email" title="Συμπληρώστε το email σας">Ηλεκτρονικό Ταχυδρομείο:</label>
+            <input type="email" id="email" name="email"><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Δημιουργία Κωδικού Πρόσβασης</legend>
+            <label for="username" title="Συμπληρώστε το όνομα χρήστη σας">Όνομα Χρήστη:</label>
+            <input type="text" id="username" name="username" required><br>
+            <label for="password" title="Συμπληρώστε τον κωδικό πρόσβασης σας">Κωδικός Πρόσβασης:</label>
+            <input type="password" id="password" name="password" required><br>
+        </fieldset>
+
+        <label>
+            <input type="checkbox" name="terms" required> Έχω διαβάσει και αποδέχομαι τους Όρους & Προϋποθέσεις
+        </label><br><br>
+
+        <button type="submit">Αποστολή</button>
+        <button type="reset">Ακύρωση</button>
+    </form>
+</body>
+</html>

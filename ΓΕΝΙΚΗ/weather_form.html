@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Πληροφορίες Καιρού</title>
+    <style>
+        /* Στυλ για τη σελίδα */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 18px;
+        }
+
+        input {
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 7px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #weatherResult {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Λάβετε Πληροφορίες Καιρού</h2>
+    <form id="weatherForm">
+        <label for="city">Εισάγετε το Όνομα της Πόλης:</label>
+        <input type="text" id="city" name="city" required>
+        <button type="submit">Λάβετε Καιρό</button>
+    </form>
+    <div id="weatherResult"></div>
+
+    <script>
+        // Συνάρτηση για λήψη δεδομένων καιρού
+        async function fetchWeather(city) {
+            const apiKey = '9c0af26e61cac590680c28ee7b9e67e5'; // Κλειδί API
+            const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try {
+                const response = await fetch(apiUrl); // Λήψη δεδομένων από το API
+                if (!response.ok) {
+                    throw new Error('Η πόλη δεν βρέθηκε');
+                }
+                const data = await response.json(); // Μετατροπή απόκρισης σε JSON
+                return data; // Επιστροφή δεδομένων
+            } catch (error) {
+                throw new Error(error.message); // Διαχείριση σφάλματος
+            }
+        }
+
+        // Συνάρτηση για εμφάνιση δεδομένων καιρού
+        function displayWeather(data) {
+            // Δημιουργία JSON με τα απαραίτητα δεδομένα
+            const weatherInfo = {
+                πόλη: data.name,
+                θερμοκρασία: `${data.main.temp}°C`,
+                καιρός: data.weather[0].description,
+                υγρασία: `${data.main.humidity}%`,
+                άνεμος: `${data.wind.speed} m/s`,
+            };
+
+            // Δημιουργία HTML για εμφάνιση των δεδομένων
+            const weatherHTML = `
+                <h3>Καιρός στην ${weatherInfo.πόλη}</h3>
+                <p>Θερμοκρασία: ${weatherInfo.θερμοκρασία}</p>
+                <p>Καιρός: ${weatherInfo.καιρός}</p>
+                <p>Υγρασία: ${weatherInfo.υγρασία}</p>
+                <p>Ταχύτητα Ανέμου: ${weatherInfo.άνεμος}</p>
+            `;
+
+            // Εμφάνιση δεδομένων
+            document.getElementById('weatherResult').innerHTML = weatherHTML;
+        }
+
+        // Διαχείριση φόρμας
+        document.getElementById('weatherForm').addEventListener('submit', async function (e) {
+            e.preventDefault(); // Αποτροπή ανανέωσης σελίδας
+
+            const city = document.getElementById('city').value; // Λήψη τιμής πόλης
+            try {
+                const weatherData = await fetchWeather(city); // Κλήση API
+                displayWeather(weatherData); // Εμφάνιση δεδομένων
+            } catch (error) {
+                document.getElementById('weatherResult').innerHTML = `<p style="color: red;">Σφάλμα: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

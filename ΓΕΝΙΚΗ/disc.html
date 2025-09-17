@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="el">
+<head>
+
+      <title>CHALLENGE!!</title>
+	  <meta charset="UTF-8">
+	  
+<style>
+     h1{
+	 
+	   color:blue;
+	 }
+	
+	 body{
+	    background-color:gray;
+	    text-align:center;
+	 }
+     p{
+	 color:white;
+	 }
+     .message {
+            margin-top: 20px;
+            padding: 10px;
+            color: #fff;
+            border-radius: 5px;
+        
+        }
+</style>
+
+
+</head>
+<body>
+
+         <h1>Find your discount</h1>
+		 
+		   <h2>Can you guess your discount?</h2>
+     
+       
+          <p>ΔΩΣΕ ΜΟΥ ΕΝΑΝ ΑΡΙΘΜΟ ΑΠΟ ΤΟ 1 ΕΩΣ...100</p>
+		  
+<div >
+        
+        <p>Η εταιρεία μας προσφέρει μια μοναδική πρόκληση! Μάντεψε το ποσοστό της προσωπικής σου έκπτωσης (0-100%).</p>
+        
+        <input type="number" id="guess" placeholder="Μάντεψε αριθμό (0-100)" min="0" max="100">
+        <input type="button" value="Υποβολή" onclick="checkGuess()">
+        
+        <div id="result" class="message"></div>
+    </div>
+
+    <script>
+        // Τυχαίος αριθμός για το ποσοστό έκπτωσης
+        const discount = Math.floor(Math.random() * 101); // Αριθμός από 0 έως 100
+        let attempts = 0; // Μετρητής προσπαθειών
+
+        function checkGuess() {
+            const userGuess = parseInt(document.getElementById('guess').value);
+            const resultDiv = document.getElementById('result');
+
+            // Έλεγχος αν η εισαγωγή είναι έγκυρη
+            if (isNaN(userGuess) || userGuess < 0 || userGuess > 100) {
+                resultDiv.innerHTML = "Παρακαλώ εισάγετε έναν αριθμό μεταξύ 0 και 100.";
+                resultDiv.className = "message error";
+                return;
+            }
+
+            // Αύξηση των προσπαθειών
+            attempts++;
+
+            // Έλεγχος αν ο αριθμός είναι σωστός
+            if (userGuess === discount) {
+                resultDiv.innerHTML = `Συγχαρητήρια! Βρήκες το ποσοστό έκπτωσης: ${discount}% σε ${attempts} προσπάθειες!`;
+                resultDiv.className = "message success";
+                // Επαναφορά για νέο παιχνίδι
+                setTimeout(() => {
+                    location.reload();
+                }, 5000); // Επαναφόρτωση σε 5 δευτερόλεπτα
+            } else if (userGuess < discount) {
+                resultDiv.innerHTML = "Ο αριθμός που μάντεψες είναι μικρότερος. Δοκίμασε ξανά!";
+                resultDiv.className = "message error";
+            } else {
+                resultDiv.innerHTML = "Ο αριθμός που μάντεψες είναι μεγαλύτερος. Δοκίμασε ξανά!";
+                resultDiv.className = "message error";
+            }
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

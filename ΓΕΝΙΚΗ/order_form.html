@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Store Order Form</title>
+    <style>
+        form {
+            display: table;
+            border-collapse: separate;
+            border-spacing: 5px;
+        }
+        p {
+            display: table-row;
+        }
+        label {
+            display: table-cell;
+        }
+        input, select, textarea {
+            display: table-cell;
+        }
+        #errors {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Order Form</h2>
+    <form id="orderForm" method="POST" action="save_order.php">
+        <fieldset>
+            <legend>Customer Information</legend>
+            <p>
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </p>
+            <p>
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" placeholder="πχ Δημήτρης" required>
+            </p>
+            <p>
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" maxlength="50" required>
+            </p>
+            <p>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>Order Information</legend>
+            <p>
+                <label for="category">Category:</label>
+                <select id="category" name="category" required>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Equipment">Equipment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </p>
+            <p>
+                <label for="size">Size:</label>
+                <select id="size" name="size">
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                    <option value="46">46</option>
+                </select>
+            </p>
+            <p>
+                <label for="color">Preferred Color:</label>
+                <input type="text" id="color" name="color">
+            </p>
+            <p>
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="99" required>
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>Contact Information</legend>
+            <p>
+                <label for="address">Shipping Address:</label>
+                <input type="text" id="address" name="address">
+            </p>
+            <p>
+                <label for="city">City:</label>
+                <input type="text" id="city" name="city">
+            </p>
+            <p>
+                <label for="zipCode">Postal Code:</label>
+                <input type="text" id="zipCode" name="zipCode">
+            </p>
+            <p>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone">
+            </p>
+            <p>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>Account Creation</legend>
+            <p>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </p>
+            <p>
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </p>
+            <p>
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I accept the Terms & Conditions</label>
+            </p>
+        </fieldset>
+        <p>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </p>
+    </form>
+    <p id="errors"></p>
+</body>
+</html>
